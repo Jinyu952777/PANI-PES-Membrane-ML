@@ -52,14 +52,18 @@ The prediction script evaluates the saved final models using their original vali
 
 ```bash
 python src/reproduce_shap.py
+python src/reproduce_ablation.py
 python src/reproduce_bo.py
 python src/reproduce_random_benchmark.py
 ```
 
+The ablation command evaluates the original validation predictions. Use `--refit` to repeat the feature-removal fits with the original model settings.
+
 **Experimental evaluation**
 
 ```bash
+python src/evaluate_calibration_selection.py
 python src/reproduce_calibration.py
 ```
 
-The final step reproduces the calibration predictions for all 12 experimental membranes and the performance statistics for the eight evaluation membranes. The four calibration membranes are M03, M07, M08 and M11 in the manuscript numbering.
+The calibration-selection command reproduces the four-membrane candidate comparisons and the measured-property Spearman correlation matrix. The final step reproduces the calibration predictions for all 12 experimental membranes and the performance statistics for the eight evaluation membranes. The four calibration membranes are M03, M07, M08 and M11 in the manuscript numbering.
