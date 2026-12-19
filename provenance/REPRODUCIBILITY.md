@@ -1,7 +1,0 @@
-# Computational reproduction
-
-The supplied model artifacts, datasets and archived numerical results correspond to the manuscript. The data-preparation and inference workflows reproduce the frozen feature matrices and validation predictions. The BO prediction and acquisition workflow reproduces all 12 archived selections in order. The calibration workflow reproduces the 12 experimental model predictions and all eight-membrane performance metrics.
-
-Fresh ANN fitting and permutation SHAP are numerical procedures sensitive to runtime and random state. The historical BO training environment specifies Python 3.12.14, NumPy 2.5.3, pandas 2.2.3, SciPy 1.18.1, scikit-learn 1.9.0 and joblib 1.6.0. The local independent refit used Python 3.12.16 with those library versions and selected 11 of the original 12 formulations; the default frozen-model replay exactly recovered the 12 selections. Earlier ANN SHAP explainer calls did not explicitly save the permutation seed. The archived attributions and the exact Figure 3 plotting data are therefore included as the numerical reference. The XGBoost SHAP replay reproduced the archived attributions to floating-point precision.
-
-All scripts generate independent outputs. Files under `src/historical/` preserve the source definitions. The runnable entry points under `src/` adapt paths to the repository layout. Source and release file hashes are listed in `source_manifest.csv`.
