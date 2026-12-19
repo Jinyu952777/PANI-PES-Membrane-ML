@@ -1,0 +1,4 @@
+Model,Best_parameters,Development_CV_RMSE
+SVR,"{""model__C"": 10.0, ""model__epsilon"": 0.05, ""model__gamma"": ""scale""}",0.8357198678060149
+Random forest,"{""model__max_depth"": null, ""model__max_features"": 0.6, ""model__min_samples_leaf"": 1}",1.007241192878159
+XGBoost,"{""model__learning_rate"": 0.1, ""model__max_depth"": 3, ""model__n_estimators"": 500}",0.818292230244157

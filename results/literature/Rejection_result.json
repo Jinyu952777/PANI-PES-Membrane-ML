@@ -1,0 +1,25 @@
+{
+  "seed": 20260902,
+  "n_total": 159,
+  "n_development": 127,
+  "n_test": 32,
+  "membrane_group_overlap": 0,
+  "outer_fold_selected": 3,
+  "candidate_solute_coverage": [
+    8,
+    8,
+    9,
+    10,
+    8
+  ],
+  "raw_features": 41,
+  "architectures": 25,
+  "ann_members": 75,
+  "convergence_warnings": 0,
+  "metrics": {
+    "ANN25_Weighted": 0.8959687477500785,
+    "XGBoost": 0.8750613890870015,
+    "SVR": 0.8528062118911509,
+    "RandomForest": 0.850363494082248
+  }
+}

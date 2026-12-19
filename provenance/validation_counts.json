@@ -1,0 +1,35 @@
+{
+  "master_records": 396,
+  "publications": 77,
+  "modeling_membranes": 225,
+  "excluded": 171,
+  "targets": [
+    {
+      "target": "PWP",
+      "n": 124,
+      "development": 99,
+      "fixed_test": 25,
+      "raw_features": 33,
+      "encoded_features": 77,
+      "max_frozen_prediction_error": 3.9968028886505635e-15
+    },
+    {
+      "target": "Rejection",
+      "n": 159,
+      "development": 127,
+      "fixed_test": 32,
+      "raw_features": 41,
+      "encoded_features": 113,
+      "max_frozen_prediction_error": 5.684341886080802e-14
+    },
+    {
+      "target": "Conductivity",
+      "n": 44,
+      "development": 35,
+      "fixed_test": 9,
+      "raw_features": 14,
+      "encoded_features": 52,
+      "max_frozen_prediction_error": 2.220446049250313e-16
+    }
+  ]
+}

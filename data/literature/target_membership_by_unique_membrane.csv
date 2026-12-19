@@ -1,0 +1,226 @@
+membrane_record_id,id_DOI_canonical,id_sample,PWP,Rejection,Conductivity,exclusive_intersection
+10.1002/adem.202100719||0P,10.1002/adem.202100719,0P,0,1,0,Rejection only
+10.1002/adem.202100719||1P,10.1002/adem.202100719,1P,0,1,0,Rejection only
+10.1002/adem.202100719||2P,10.1002/adem.202100719,2P,0,1,0,Rejection only
+10.1002/adem.202100719||3P,10.1002/adem.202100719,3P,0,1,0,Rejection only
+10.1002/app.50756||S-PANI | NaOCl | pH 7.4,10.1002/app.50756,S-PANI | NaOCl | pH 7.4,1,1,0,PWP + Rejection
+10.1002/app.50756||S-PANI | water soak | pH 10.5,10.1002/app.50756,S-PANI | water soak | pH 10.5,1,0,0,PWP only
+10.1002/app.50756||S-PANI | water soak | pH 4.5,10.1002/app.50756,S-PANI | water soak | pH 4.5,1,0,0,PWP only
+10.1002/app.50756||S-PANI | water soak | pH 7.4,10.1002/app.50756,S-PANI | water soak | pH 7.4,1,1,0,PWP + Rejection
+10.1002/jctb.5675||M0 | 0 wt% PPy,10.1002/jctb.5675,M0 | 0 wt% PPy,1,0,0,PWP only
+10.1002/jctb.5675||M1 | 0.25 wt% PPy,10.1002/jctb.5675,M1 | 0.25 wt% PPy,1,0,0,PWP only
+10.1002/jctb.5675||M2 | 0.5 wt% PPy,10.1002/jctb.5675,M2 | 0.5 wt% PPy,1,0,0,PWP only
+10.1002/jctb.5675||M3 | 1 wt% PPy,10.1002/jctb.5675,M3 | 1 wt% PPy,1,0,0,PWP only
+10.1007/s10965-016-1068-4||18 wt% | CU414,10.1007/s10965-016-1068-4,18 wt% | CU414,1,0,0,PWP only
+10.1007/s10965-016-1068-4||18 wt% | Novatexx 4781,10.1007/s10965-016-1068-4,18 wt% | Novatexx 4781,1,0,0,PWP only
+10.1007/s10965-016-1068-4||18 wt% | free-standing,10.1007/s10965-016-1068-4,18 wt% | free-standing,1,0,0,PWP only
+10.1007/s10965-016-1068-4||20 wt% | CU414,10.1007/s10965-016-1068-4,20 wt% | CU414,1,0,0,PWP only
+10.1007/s10965-016-1068-4||20 wt% | Novatexx 4781,10.1007/s10965-016-1068-4,20 wt% | Novatexx 4781,1,0,0,PWP only
+10.1007/s10965-016-1068-4||20 wt% | free-standing,10.1007/s10965-016-1068-4,20 wt% | free-standing,1,0,0,PWP only
+10.1007/s10965-016-1068-4||23 wt% | CU414,10.1007/s10965-016-1068-4,23 wt% | CU414,1,0,0,PWP only
+10.1007/s10965-016-1068-4||23 wt% | Novatexx 4781,10.1007/s10965-016-1068-4,23 wt% | Novatexx 4781,1,0,0,PWP only
+10.1007/s10965-016-1068-4||23 wt% | free-standing,10.1007/s10965-016-1068-4,23 wt% | free-standing,1,0,0,PWP only
+10.1007/s10965-019-1796-3||PANI-ASA,10.1007/s10965-019-1796-3,PANI-ASA,0,0,1,Conductivity only
+10.1007/s10965-019-1796-3||PANI-DBSA,10.1007/s10965-019-1796-3,PANI-DBSA,0,0,1,Conductivity only
+10.1007/s10965-019-1796-3||PANI-MA,10.1007/s10965-019-1796-3,PANI-MA,0,0,1,Conductivity only
+10.1007/s10965-019-1796-3||PANI-PMVEA,10.1007/s10965-019-1796-3,PANI-PMVEA,0,0,1,Conductivity only
+10.1007/s10965-019-1796-3||Pristine PANI | HCl post-doped,10.1007/s10965-019-1796-3,Pristine PANI | HCl post-doped,0,0,1,Conductivity only
+10.1007/s13201-011-0021-2||HCl-doped PSu/PANI,10.1007/s13201-011-0021-2,HCl-doped PSu/PANI,1,1,0,PWP + Rejection
+10.1007/s13201-011-0021-2||PSu,10.1007/s13201-011-0021-2,PSu,1,1,0,PWP + Rejection
+10.1007/s13201-011-0021-2||Undoped PSu/PANI,10.1007/s13201-011-0021-2,Undoped PSu/PANI,1,1,0,PWP + Rejection
+10.1016/j.cej.2020.124393||EB membrane | undoped,10.1016/j.cej.2020.124393,EB membrane | undoped,1,0,0,PWP only
+10.1016/j.cej.2020.124393||H2SO4-doped ES membrane,10.1016/j.cej.2020.124393,H2SO4-doped ES membrane,1,1,0,PWP + Rejection
+10.1016/j.cej.2020.124612||PES-PANI(DBSA),10.1016/j.cej.2020.124612,PES-PANI(DBSA),1,0,0,PWP only
+10.1016/j.cej.2020.124612||PES-PANI(HCSA),10.1016/j.cej.2020.124612,PES-PANI(HCSA),1,0,0,PWP only
+10.1016/j.cej.2020.124612||PES-control,10.1016/j.cej.2020.124612,PES-control,1,0,0,PWP only
+10.1016/j.cscee.2024.100692||C-P1 | pyrrole 1 wt%,10.1016/j.cscee.2024.100692,C-P1 | pyrrole 1 wt%,1,1,0,PWP + Rejection
+10.1016/j.cscee.2024.100692||C-P2 | pyrrole 2 wt%,10.1016/j.cscee.2024.100692,C-P2 | pyrrole 2 wt%,1,1,0,PWP + Rejection
+10.1016/j.cscee.2024.100692||C-P3 | pyrrole 3 wt%,10.1016/j.cscee.2024.100692,C-P3 | pyrrole 3 wt%,1,1,0,PWP + Rejection
+10.1016/j.cscee.2024.100692||C-P4 | pyrrole 4 wt%,10.1016/j.cscee.2024.100692,C-P4 | pyrrole 4 wt%,1,1,0,PWP + Rejection
+10.1016/j.cscee.2024.100692||pure CA,10.1016/j.cscee.2024.100692,pure CA,1,1,0,PWP + Rejection
+10.1016/j.desal.2006.07.018||A,10.1016/j.desal.2006.07.018,A,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||B,10.1016/j.desal.2006.07.018,B,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||C,10.1016/j.desal.2006.07.018,C,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||D,10.1016/j.desal.2006.07.018,D,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||E,10.1016/j.desal.2006.07.018,E,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||F,10.1016/j.desal.2006.07.018,F,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||G,10.1016/j.desal.2006.07.018,G,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||H,10.1016/j.desal.2006.07.018,H,0,1,0,Rejection only
+10.1016/j.desal.2006.07.018||PSf control,10.1016/j.desal.2006.07.018,PSf control,0,1,0,Rejection only
+10.1016/j.desal.2012.05.031||M0 | PANI:PMA 0 wt%,10.1016/j.desal.2012.05.031,M0 | PANI:PMA 0 wt%,0,1,0,Rejection only
+10.1016/j.desal.2012.05.031||M1 | PANI:PMA 2 wt%,10.1016/j.desal.2012.05.031,M1 | PANI:PMA 2 wt%,0,1,0,Rejection only
+10.1016/j.desal.2012.05.031||M2 | PANI:PMA 3 wt%,10.1016/j.desal.2012.05.031,M2 | PANI:PMA 3 wt%,0,1,0,Rejection only
+10.1016/j.desal.2012.05.031||M3 | PANI:PMA 5 wt%,10.1016/j.desal.2012.05.031,M3 | PANI:PMA 5 wt%,0,1,0,Rejection only
+10.1016/j.desal.2012.05.031||M4 | PANI:PMA 7 wt%,10.1016/j.desal.2012.05.031,M4 | PANI:PMA 7 wt%,0,1,0,Rejection only
+10.1016/j.desal.2012.11.033||CCD run 1,10.1016/j.desal.2012.11.033,CCD run 1,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 10,10.1016/j.desal.2012.11.033,CCD run 10,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 11,10.1016/j.desal.2012.11.033,CCD run 11,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 12,10.1016/j.desal.2012.11.033,CCD run 12,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 13,10.1016/j.desal.2012.11.033,CCD run 13,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 14,10.1016/j.desal.2012.11.033,CCD run 14,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 15,10.1016/j.desal.2012.11.033,CCD run 15,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 16,10.1016/j.desal.2012.11.033,CCD run 16,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 17,10.1016/j.desal.2012.11.033,CCD run 17,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 2,10.1016/j.desal.2012.11.033,CCD run 2,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 3,10.1016/j.desal.2012.11.033,CCD run 3,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 4,10.1016/j.desal.2012.11.033,CCD run 4,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 5,10.1016/j.desal.2012.11.033,CCD run 5,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 6,10.1016/j.desal.2012.11.033,CCD run 6,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 7,10.1016/j.desal.2012.11.033,CCD run 7,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 8,10.1016/j.desal.2012.11.033,CCD run 8,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||CCD run 9,10.1016/j.desal.2012.11.033,CCD run 9,1,1,0,PWP + Rejection
+10.1016/j.desal.2012.11.033||RSM optimization confirmation,10.1016/j.desal.2012.11.033,RSM optimization confirmation,1,1,0,PWP + Rejection
+10.1016/j.desal.2015.02.028||PANI-nanofiber 0 wt% relative to PSf,10.1016/j.desal.2015.02.028,PANI-nanofiber 0 wt% relative to PSf,0,1,0,Rejection only
+10.1016/j.desal.2015.02.028||PANI-nanofiber 0.25 wt% relative to PSf,10.1016/j.desal.2015.02.028,PANI-nanofiber 0.25 wt% relative to PSf,0,1,0,Rejection only
+10.1016/j.desal.2015.02.028||PANI-nanofiber 0.5 wt% relative to PSf,10.1016/j.desal.2015.02.028,PANI-nanofiber 0.5 wt% relative to PSf,0,1,0,Rejection only
+10.1016/j.jece.2022.108926||M0 | PANI 0 wt%,10.1016/j.jece.2022.108926,M0 | PANI 0 wt%,1,1,0,PWP + Rejection
+10.1016/j.jece.2022.108926||M1 | PANI 1 wt%,10.1016/j.jece.2022.108926,M1 | PANI 1 wt%,0,1,0,Rejection only
+10.1016/j.jece.2022.108926||M2 | PANI 2 wt%,10.1016/j.jece.2022.108926,M2 | PANI 2 wt%,0,1,0,Rejection only
+10.1016/j.jece.2022.108926||M3 | PANI 3 wt%,10.1016/j.jece.2022.108926,M3 | PANI 3 wt%,0,1,0,Rejection only
+10.1016/j.jece.2022.108926||M4 | PANI 4 wt%,10.1016/j.jece.2022.108926,M4 | PANI 4 wt%,1,1,0,PWP + Rejection
+10.1016/j.jiec.2013.11.056||Control PES,10.1016/j.jiec.2013.11.056,Control PES,0,1,0,Rejection only
+10.1016/j.jiec.2013.11.056||PES-PANI | commercial,10.1016/j.jiec.2013.11.056,PES-PANI | commercial,0,1,0,Rejection only
+10.1016/j.jiec.2013.11.056||PES-PANI | produced,10.1016/j.jiec.2013.11.056,PES-PANI | produced,0,1,0,Rejection only
+10.1016/j.jmrt.2023.04.200||PPSF,10.1016/j.jmrt.2023.04.200,PPSF,0,1,0,Rejection only
+10.1016/j.jmrt.2023.04.200||PPSF-PANI-0.25,10.1016/j.jmrt.2023.04.200,PPSF-PANI-0.25,0,1,0,Rejection only
+10.1016/j.jmrt.2023.04.200||PPSF-PANI-0.50,10.1016/j.jmrt.2023.04.200,PPSF-PANI-0.50,1,1,0,PWP + Rejection
+10.1016/j.jmrt.2023.04.200||PPSF-PANI-1.0,10.1016/j.jmrt.2023.04.200,PPSF-PANI-1.0,0,1,0,Rejection only
+10.1016/j.jwpe.2020.101903||M0,10.1016/j.jwpe.2020.101903,M0,1,1,0,PWP + Rejection
+10.1016/j.jwpe.2020.101903||M1,10.1016/j.jwpe.2020.101903,M1,1,1,0,PWP + Rejection
+10.1016/j.jwpe.2020.101903||M2,10.1016/j.jwpe.2020.101903,M2,1,1,0,PWP + Rejection
+10.1016/j.jwpe.2020.101903||M3,10.1016/j.jwpe.2020.101903,M3,1,1,0,PWP + Rejection
+10.1016/j.jwpe.2020.101903||M4,10.1016/j.jwpe.2020.101903,M4,1,1,0,PWP + Rejection
+10.1016/j.memsci.2008.04.019||PANI/PS 0 wt%,10.1016/j.memsci.2008.04.019,PANI/PS 0 wt%,1,1,0,PWP + Rejection
+10.1016/j.memsci.2008.04.019||PANI/PS 1 wt%,10.1016/j.memsci.2008.04.019,PANI/PS 1 wt%,1,1,0,PWP + Rejection
+10.1016/j.memsci.2008.04.019||PANI/PS 10 wt%,10.1016/j.memsci.2008.04.019,PANI/PS 10 wt%,1,1,0,PWP + Rejection
+10.1016/j.memsci.2008.04.019||PANI/PS 15 wt%,10.1016/j.memsci.2008.04.019,PANI/PS 15 wt%,1,1,0,PWP + Rejection
+10.1016/j.memsci.2008.04.019||PANI/PS 5 wt%,10.1016/j.memsci.2008.04.019,PANI/PS 5 wt%,1,1,0,PWP + Rejection
+10.1016/j.memsci.2011.04.008||M-0 | PSf control,10.1016/j.memsci.2011.04.008,M-0 | PSf control,1,0,0,PWP only
+10.1016/j.memsci.2011.04.008||M-1 | PANI/NMP:NMP 1:5,10.1016/j.memsci.2011.04.008,M-1 | PANI/NMP:NMP 1:5,1,0,0,PWP only
+10.1016/j.memsci.2011.04.008||M-2 | PANI/NMP:NMP 1:2,10.1016/j.memsci.2011.04.008,M-2 | PANI/NMP:NMP 1:2,1,0,0,PWP only
+10.1016/j.memsci.2011.04.008||M-3 | PANI/NMP:NMP 1:1,10.1016/j.memsci.2011.04.008,M-3 | PANI/NMP:NMP 1:1,1,0,0,PWP only
+10.1016/j.memsci.2011.04.008||M-4 | PANI/NMP:NMP 2:1,10.1016/j.memsci.2011.04.008,M-4 | PANI/NMP:NMP 2:1,1,0,0,PWP only
+10.1016/j.memsci.2011.10.006||M0 | 0 wt% PANI-EB,10.1016/j.memsci.2011.10.006,M0 | 0 wt% PANI-EB,0,1,0,Rejection only
+10.1016/j.memsci.2011.10.006||M0.01 | 0.01 wt% PANI-EB,10.1016/j.memsci.2011.10.006,M0.01 | 0.01 wt% PANI-EB,0,1,0,Rejection only
+10.1016/j.memsci.2011.10.006||M0.05 | 0.05 wt% PANI-EB,10.1016/j.memsci.2011.10.006,M0.05 | 0.05 wt% PANI-EB,0,1,0,Rejection only
+10.1016/j.memsci.2011.10.006||M0.1 | 0.1 wt% PANI-EB,10.1016/j.memsci.2011.10.006,M0.1 | 0.1 wt% PANI-EB,0,1,0,Rejection only
+10.1016/j.memsci.2011.10.006||M0.5 | 0.5 wt% PANI-EB,10.1016/j.memsci.2011.10.006,M0.5 | 0.5 wt% PANI-EB,0,1,0,Rejection only
+10.1016/j.memsci.2011.10.006||M1.0 | 1.0 wt% PANI-EB,10.1016/j.memsci.2011.10.006,M1.0 | 1.0 wt% PANI-EB,0,1,0,Rejection only
+10.1016/j.memsci.2014.06.054||PANI-0.1 wt% | coagulation pH 12,10.1016/j.memsci.2014.06.054,PANI-0.1 wt% | coagulation pH 12,1,0,0,PWP only
+10.1016/j.memsci.2014.06.054||PANI-0.1 wt% | coagulation pH 6.8,10.1016/j.memsci.2014.06.054,PANI-0.1 wt% | coagulation pH 6.8,1,0,0,PWP only
+10.1016/j.memsci.2014.06.054||PANI-1 wt% | coagulation pH 12,10.1016/j.memsci.2014.06.054,PANI-1 wt% | coagulation pH 12,1,0,0,PWP only
+10.1016/j.memsci.2014.06.054||PANI-1 wt% | coagulation pH 6.8,10.1016/j.memsci.2014.06.054,PANI-1 wt% | coagulation pH 6.8,1,0,0,PWP only
+"10.1016/j.memsci.2018.01.070||PANI-T15 | Memb-ES-15, HCl 2 h",10.1016/j.memsci.2018.01.070,"PANI-T15 | Memb-ES-15, HCl 2 h",1,0,1,PWP + Conductivity
+"10.1016/j.memsci.2018.01.070||PANI-T15 | Memb-ES-15, HCl 24 h",10.1016/j.memsci.2018.01.070,"PANI-T15 | Memb-ES-15, HCl 24 h",0,0,1,Conductivity only
+"10.1016/j.memsci.2018.01.070||PANI-T15 | Memb-ES-15, HCl 6 h",10.1016/j.memsci.2018.01.070,"PANI-T15 | Memb-ES-15, HCl 6 h",0,0,1,Conductivity only
+"10.1016/j.memsci.2018.01.070||PANI-T25 | Memb-ES-25, HCl 2 h",10.1016/j.memsci.2018.01.070,"PANI-T25 | Memb-ES-25, HCl 2 h",0,0,1,Conductivity only
+"10.1016/j.memsci.2018.01.070||PANI-T5 | Memb-ES-5, HCl 2 h",10.1016/j.memsci.2018.01.070,"PANI-T5 | Memb-ES-5, HCl 2 h",1,0,1,PWP + Conductivity
+10.1016/j.memsci.2018.09.070||PANI-HCl | PANI-HCl virgin,10.1016/j.memsci.2018.09.070,PANI-HCl | PANI-HCl virgin,0,1,1,Rejection + Conductivity
+10.1016/j.memsci.2018.09.070||PANI-PAMPSA | PANI-PAMPSA virgin,10.1016/j.memsci.2018.09.070,PANI-PAMPSA | PANI-PAMPSA virgin,0,1,1,Rejection + Conductivity
+10.1016/j.memsci.2018.10.050||PANI base dope | DBSA-PANI,10.1016/j.memsci.2018.10.050,PANI base dope | DBSA-PANI,1,0,1,PWP + Conductivity
+10.1016/j.memsci.2018.10.050||PANI base dope | undoped PANI,10.1016/j.memsci.2018.10.050,PANI base dope | undoped PANI,1,0,0,PWP only
+10.1016/j.memsci.2019.02.030||120 °C 3 h | optimized,10.1016/j.memsci.2019.02.030,120 °C 3 h | optimized,0,0,1,Conductivity only
+10.1016/j.memsci.2019.02.030||untreated,10.1016/j.memsci.2019.02.030,untreated,0,0,1,Conductivity only
+10.1016/j.memsci.2019.117712||PANI comparator,10.1016/j.memsci.2019.117712,PANI comparator,1,0,0,PWP only
+10.1016/j.memsci.2019.117712||S-PANI,10.1016/j.memsci.2019.117712,S-PANI,1,0,0,PWP only
+10.1016/j.memsci.2019.117712||S-PANI-DCX,10.1016/j.memsci.2019.117712,S-PANI-DCX,1,1,0,PWP + Rejection
+10.1016/j.memsci.2019.117712||S-PANI-GA,10.1016/j.memsci.2019.117712,S-PANI-GA,1,1,0,PWP + Rejection
+10.1016/j.memsci.2019.117712||S-PANI-TCL,10.1016/j.memsci.2019.117712,S-PANI-TCL,1,1,0,PWP + Rejection
+10.1016/j.memsci.2020.118644||PANI10/PI10,10.1016/j.memsci.2020.118644,PANI10/PI10,1,1,0,PWP + Rejection
+10.1016/j.memsci.2020.118644||PANI12/PI8,10.1016/j.memsci.2020.118644,PANI12/PI8,1,1,0,PWP + Rejection
+10.1016/j.memsci.2020.118644||PANI4/PI16,10.1016/j.memsci.2020.118644,PANI4/PI16,1,1,0,PWP + Rejection
+10.1016/j.memsci.2020.118644||PANI6/PI14,10.1016/j.memsci.2020.118644,PANI6/PI14,1,1,0,PWP + Rejection
+10.1016/j.memsci.2020.118644||PANI8/PI12 | optimized,10.1016/j.memsci.2020.118644,PANI8/PI12 | optimized,1,1,1,All three
+10.1016/j.memsci.2021.119654||M1,10.1016/j.memsci.2021.119654,M1,1,1,0,PWP + Rejection
+10.1016/j.memsci.2021.119654||M2,10.1016/j.memsci.2021.119654,M2,1,1,0,PWP + Rejection
+10.1016/j.memsci.2021.119654||M3,10.1016/j.memsci.2021.119654,M3,1,1,0,PWP + Rejection
+10.1016/j.memsci.2021.119654||M4,10.1016/j.memsci.2021.119654,M4,1,1,0,PWP + Rejection
+10.1016/j.memsci.2021.119654||M5,10.1016/j.memsci.2021.119654,M5,1,1,0,PWP + Rejection
+10.1016/j.memsci.2024.123598||PPy-PVDF/PVP/SDBS | original 0 V,10.1016/j.memsci.2024.123598,PPy-PVDF/PVP/SDBS | original 0 V,0,1,1,Rejection + Conductivity
+10.1016/j.mtcomm.2020.101104||P0 | PSf control,10.1016/j.mtcomm.2020.101104,P0 | PSf control,1,1,0,PWP + Rejection
+10.1016/j.mtcomm.2020.101104||P1 | 0.1 wt% PANI-PAMPSA,10.1016/j.mtcomm.2020.101104,P1 | 0.1 wt% PANI-PAMPSA,1,1,0,PWP + Rejection
+10.1016/j.mtcomm.2020.101104||P2 | 0.25 wt% PANI-PAMPSA,10.1016/j.mtcomm.2020.101104,P2 | 0.25 wt% PANI-PAMPSA,1,1,0,PWP + Rejection
+10.1016/j.mtcomm.2020.101104||P3 | 0.5 wt% PANI-PAMPSA,10.1016/j.mtcomm.2020.101104,P3 | 0.5 wt% PANI-PAMPSA,1,1,0,PWP + Rejection
+10.1016/j.polymer.2018.08.032||M0 | 0 wt% PANI,10.1016/j.polymer.2018.08.032,M0 | 0 wt% PANI,1,0,0,PWP only
+10.1016/j.polymer.2018.08.032||M1 | 1 wt% PANI | pH 12,10.1016/j.polymer.2018.08.032,M1 | 1 wt% PANI | pH 12,0,1,0,Rejection only
+10.1016/j.polymer.2018.08.032||M1 | 1 wt% PANI | pH 2,10.1016/j.polymer.2018.08.032,M1 | 1 wt% PANI | pH 2,0,1,0,Rejection only
+10.1016/j.polymer.2018.08.032||M1 | 1 wt% PANI | pH 7,10.1016/j.polymer.2018.08.032,M1 | 1 wt% PANI | pH 7,1,1,0,PWP + Rejection
+10.1016/j.seppur.2018.04.034||PANI | undoped,10.1016/j.seppur.2018.04.034,PANI | undoped,0,0,1,Conductivity only
+10.1016/j.seppur.2018.04.034||PANI-HCl,10.1016/j.seppur.2018.04.034,PANI-HCl,0,0,1,Conductivity only
+10.1016/j.seppur.2018.04.034||PANI-PAMPSA,10.1016/j.seppur.2018.04.034,PANI-PAMPSA,0,0,1,Conductivity only
+10.1016/j.seppur.2018.04.034||PANI-PSSA,10.1016/j.seppur.2018.04.034,PANI-PSSA,0,0,1,Conductivity only
+10.1016/j.seppur.2019.115736||M1 | 1 wt% PPy | pH 12,10.1016/j.seppur.2019.115736,M1 | 1 wt% PPy | pH 12,1,1,0,PWP + Rejection
+10.1016/j.seppur.2019.115736||M1 | 1 wt% PPy | pH 3,10.1016/j.seppur.2019.115736,M1 | 1 wt% PPy | pH 3,1,1,0,PWP + Rejection
+10.1016/j.seppur.2019.115736||M1 | 1 wt% PPy | pH 7,10.1016/j.seppur.2019.115736,M1 | 1 wt% PPy | pH 7,1,0,0,PWP only
+10.1016/j.seppur.2021.119756||PANI-EB membrane,10.1016/j.seppur.2021.119756,PANI-EB membrane,1,0,0,PWP only
+10.1016/j.seppur.2021.119756||citric-acid-doped PANI-ES,10.1016/j.seppur.2021.119756,citric-acid-doped PANI-ES,1,0,0,PWP only
+10.1016/j.seppur.2024.127531||PANI | undoped,10.1016/j.seppur.2024.127531,PANI | undoped,0,0,1,Conductivity only
+10.1016/j.seppur.2024.127531||PANI-PSS | neutral,10.1016/j.seppur.2024.127531,PANI-PSS | neutral,0,0,1,Conductivity only
+10.1016/j.seppur.2024.127531||PANI-PSS-HCl | pH 0.5,10.1016/j.seppur.2024.127531,PANI-PSS-HCl | pH 0.5,1,0,1,PWP + Conductivity
+10.1016/j.seppur.2024.127531||PANI-SDBS | neutral,10.1016/j.seppur.2024.127531,PANI-SDBS | neutral,0,0,1,Conductivity only
+10.1016/j.seppur.2024.127531||PANI-SDBS-HCl | pH 0.5,10.1016/j.seppur.2024.127531,PANI-SDBS-HCl | pH 0.5,0,0,1,Conductivity only
+10.1016/j.seppur.2024.127531||PANI-SDS | neutral,10.1016/j.seppur.2024.127531,PANI-SDS | neutral,0,0,1,Conductivity only
+10.1016/j.seppur.2024.127531||PANI-SDS-HCl | pH 0.5,10.1016/j.seppur.2024.127531,PANI-SDS-HCl | pH 0.5,0,0,1,Conductivity only
+10.1016/s0379-6779(98)01486-6||Method A | final PPy 23 wt%,10.1016/s0379-6779(98)01486-6,Method A | final PPy 23 wt%,0,0,1,Conductivity only
+10.1016/s0379-6779(98)01486-6||Method A | final PPy 26 wt%,10.1016/s0379-6779(98)01486-6,Method A | final PPy 26 wt%,0,0,1,Conductivity only
+10.1016/s0379-6779(98)01486-6||Method A | final PPy 31 wt%,10.1016/s0379-6779(98)01486-6,Method A | final PPy 31 wt%,0,0,1,Conductivity only
+10.1016/s0379-6779(98)01486-6||Method A | final PPy 40 wt%,10.1016/s0379-6779(98)01486-6,Method A | final PPy 40 wt%,0,0,1,Conductivity only
+10.1016/s0379-6779(98)01486-6||Method A | final PPy 62 wt%,10.1016/s0379-6779(98)01486-6,Method A | final PPy 62 wt%,0,0,1,Conductivity only
+10.1021/acsapm.1c00964||FO-0 final TFC,10.1021/acsapm.1c00964,FO-0 final TFC,1,0,0,PWP only
+10.1021/acsapm.1c00964||FO-0.4 final TFC,10.1021/acsapm.1c00964,FO-0.4 final TFC,1,0,0,PWP only
+10.1021/acsapm.1c00964||FO-0.6 final TFC,10.1021/acsapm.1c00964,FO-0.6 final TFC,1,0,0,PWP only
+10.1021/acsapm.1c00964||FO-0.8 final TFC,10.1021/acsapm.1c00964,FO-0.8 final TFC,1,0,0,PWP only
+10.1021/acsapm.1c00964||S-0 substrate,10.1021/acsapm.1c00964,S-0 substrate,0,1,0,Rejection only
+10.1021/acsapm.1c00964||S-0.4 substrate,10.1021/acsapm.1c00964,S-0.4 substrate,0,1,0,Rejection only
+10.1021/acsapm.1c00964||S-0.6 substrate,10.1021/acsapm.1c00964,S-0.6 substrate,0,1,0,Rejection only
+10.1021/acsapm.1c00964||S-0.8 substrate,10.1021/acsapm.1c00964,S-0.8 substrate,0,1,0,Rejection only
+10.1021/cm010933+||185 μm ISAM | CSA-doped,10.1021/cm010933+,185 μm ISAM | CSA-doped,0,0,1,Conductivity only
+10.1021/cm010933+||185 μm ISAM | HCl-doped,10.1021/cm010933+,185 μm ISAM | HCl-doped,0,0,1,Conductivity only
+10.1021/cm020329e||PANI-EB 20 wt% | DBSA post-doped,10.1021/cm020329e,PANI-EB 20 wt% | DBSA post-doped,0,0,1,Conductivity only
+10.1021/cm401288r||1 wt% SPANi/PSf,10.1021/cm401288r,1 wt% SPANi/PSf,0,1,0,Rejection only
+10.1021/cm401288r||10 wt% SPANi/PSf,10.1021/cm401288r,10 wt% SPANi/PSf,0,1,0,Rejection only
+10.1021/cm401288r||5 wt% SPANi/PSf,10.1021/cm401288r,5 wt% SPANi/PSf,0,1,0,Rejection only
+10.1021/cm401288r||PSf control,10.1021/cm401288r,PSf control,0,1,0,Rejection only
+10.1021/ie202503p||M-0,10.1021/ie202503p,M-0,0,1,0,Rejection only
+10.1021/ie202503p||M-0.1,10.1021/ie202503p,M-0.1,0,1,0,Rejection only
+10.1021/ie202503p||M-0.5,10.1021/ie202503p,M-0.5,0,1,0,Rejection only
+10.1021/ie202503p||M-1.0,10.1021/ie202503p,M-1.0,0,1,0,Rejection only
+10.1021/ie202503p||M-1.5,10.1021/ie202503p,M-1.5,0,1,0,Rejection only
+10.1038/s41545-025-00497-9||PN025 | PN025,10.1038/s41545-025-00497-9,PN025 | PN025,0,0,1,Conductivity only
+10.1038/s41545-025-00497-9||PN05 | PN05,10.1038/s41545-025-00497-9,PN05 | PN05,0,0,1,Conductivity only
+10.1038/s41545-025-00497-9||PN1 | PN1,10.1038/s41545-025-00497-9,PN1 | PN1,0,0,1,Conductivity only
+10.1038/s41545-025-00497-9||PN2 | PN2,10.1038/s41545-025-00497-9,PN2 | PN2,0,0,1,Conductivity only
+10.1039/b925269j||0:1 PANI:PSf,10.1039/b925269j,0:1 PANI:PSf,1,0,0,PWP only
+10.1039/b925269j||1:0 PANI:PSf,10.1039/b925269j,1:0 PANI:PSf,1,1,0,PWP + Rejection
+10.1039/b925269j||1:1 PANI:PSf,10.1039/b925269j,1:1 PANI:PSf,1,0,0,PWP only
+10.1039/b925269j||1:3 PANI:PSf,10.1039/b925269j,1:3 PANI:PSf,1,0,0,PWP only
+10.1039/b925269j||3:1 PANI:PSf,10.1039/b925269j,3:1 PANI:PSf,1,1,0,PWP + Rejection
+10.1039/c3mh00049d||PPy 0 wt% of total polymer,10.1039/c3mh00049d,PPy 0 wt% of total polymer,0,1,0,Rejection only
+10.1039/c3mh00049d||PPy 10 wt% of total polymer,10.1039/c3mh00049d,PPy 10 wt% of total polymer,0,1,0,Rejection only
+10.1039/c3mh00049d||PPy 2 wt% of total polymer,10.1039/c3mh00049d,PPy 2 wt% of total polymer,0,1,0,Rejection only
+10.1039/c3mh00049d||PPy 20 wt% of total polymer,10.1039/c3mh00049d,PPy 20 wt% of total polymer,0,1,0,Rejection only
+10.1039/c3mh00049d||PPy 4 wt% of total polymer,10.1039/c3mh00049d,PPy 4 wt% of total polymer,0,1,0,Rejection only
+10.1039/c5ew00163c||PANI0,10.1039/c5ew00163c,PANI0,1,1,0,PWP + Rejection
+10.1039/c5ew00163c||PANI0.5,10.1039/c5ew00163c,PANI0.5,1,1,0,PWP + Rejection
+10.1039/c5ew00163c||PANI1,10.1039/c5ew00163c,PANI1,1,1,0,PWP + Rejection
+10.1039/c5ew00163c||PANI2,10.1039/c5ew00163c,PANI2,1,1,0,PWP + Rejection
+10.1039/c5ew00163c||PANI3,10.1039/c5ew00163c,PANI3,1,1,0,PWP + Rejection
+10.1039/d2ra05735b||PANI-120M-P,10.1039/d2ra05735b,PANI-120M-P,0,1,0,Rejection only
+10.1039/d2ra05735b||PANI-150M-P,10.1039/d2ra05735b,PANI-150M-P,0,1,0,Rejection only
+10.1039/d2ra05735b||PANI-30M-P,10.1039/d2ra05735b,PANI-30M-P,0,1,0,Rejection only
+10.1039/d2ra05735b||PANI-60M-P,10.1039/d2ra05735b,PANI-60M-P,0,1,0,Rejection only
+10.1039/d2ra05735b||PANI-90M-P,10.1039/d2ra05735b,PANI-90M-P,0,1,0,Rejection only
+10.1039/d2ra05735b||Pristine PES,10.1039/d2ra05735b,Pristine PES,0,1,0,Rejection only
+10.1088/0964-1726/16/5/007||PANI film | 30% NMP/water bath | MSA,10.1088/0964-1726/16/5/007,PANI film | 30% NMP/water bath | MSA,0,0,1,Conductivity only
+10.1088/0964-1726/16/5/007||PANI film | water bath | HCl,10.1088/0964-1726/16/5/007,PANI film | water bath | HCl,0,0,1,Conductivity only
+10.1088/0964-1726/16/5/007||PANI film | water bath | MSA,10.1088/0964-1726/16/5/007,PANI film | water bath | MSA,0,0,1,Conductivity only
+10.1088/0964-1726/16/5/007||PANI tube | water bath | HCl,10.1088/0964-1726/16/5/007,PANI tube | water bath | HCl,0,0,1,Conductivity only
+10.1155/2017/3257043||membrane 0,10.1155/2017/3257043,membrane 0,1,0,0,PWP only
+10.1155/2017/3257043||membrane A,10.1155/2017/3257043,membrane A,1,0,0,PWP only
+10.1155/2017/3257043||membrane B,10.1155/2017/3257043,membrane B,1,0,0,PWP only
+10.1155/2017/3257043||membrane C,10.1155/2017/3257043,membrane C,1,0,0,PWP only
+10.1155/2017/3257043||membrane D,10.1155/2017/3257043,membrane D,1,0,0,PWP only
+10.5004/dwt.2018.21946||membrane 0,10.5004/dwt.2018.21946,membrane 0,1,1,0,PWP + Rejection
+10.5004/dwt.2018.21946||membrane A,10.5004/dwt.2018.21946,membrane A,1,1,0,PWP + Rejection
+10.5004/dwt.2018.21946||membrane B,10.5004/dwt.2018.21946,membrane B,1,1,0,PWP + Rejection
+10.5004/dwt.2018.21946||membrane C,10.5004/dwt.2018.21946,membrane C,1,1,0,PWP + Rejection

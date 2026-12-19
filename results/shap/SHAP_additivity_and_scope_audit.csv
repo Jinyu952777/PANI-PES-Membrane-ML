@@ -1,0 +1,4 @@
+Task,Model,N_records,N_development,N_encoded_features,Background_records,Permutation_rounds,Max_abs_additivity_error,N_fixed_test,N_raw_features,Max_abs_saved_prediction_parity_error,Subtil_included
+PWP,25-ANN weighted ensemble (locked 80/20 fixed-test model),124,99,77,12,3,8.881784197001252e-16,25,,,False
+Rejection,25-ANN weighted ensemble (locked fixed-test model),159,127,113,12,3,2.8421709430404014e-14,32,,,False
+Conductivity,XGBoost (final strict-44 fixed-Test selected model),44,35,52,12,3,8.881784197001252e-16,9,14.0,2.220446049250313e-16,False

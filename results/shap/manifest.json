@@ -1,0 +1,23 @@
+{
+  "date": "2026-09-29",
+  "models": {
+    "PWP": "ANN (unchanged; audited values reused)",
+    "Rejection": "ANN (unchanged; audited values reused)",
+    "Conductivity": "XGBoost (final strict-44 selected model)"
+  },
+  "conductivity_scope": {
+    "records": 44,
+    "development": 35,
+    "fixed_test": 9,
+    "raw_inputs": 14,
+    "encoded_inputs": 52,
+    "Subtil_included": false
+  },
+  "shap_method": "model-agnostic permutation SHAP; 12 representative development-background records; 3 rounds",
+  "interpretation": "SHAP describes model associations, not physical causation.",
+  "source_sha256": {
+    "conductivity_model": "08273187bda0f00760c69e14557b871527a7130c07df8dd0a534d2fb11148d4a",
+    "conductivity_model_workbook": "8da0a889f2756d315beba6f9ecb71a412bb6fbd2d97c1c76603ddae79214aa84",
+    "old_audited_shap_table": "1dc9bad952c535b7555d007852563c813a4b5cf727a9b84ec9819ea99c511809"
+  }
+}

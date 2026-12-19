@@ -1,0 +1,10 @@
+# Historical BO manifest: Python 3.12.14 and the exact versions below.
+# Replays also work with the main verified environment and saved BO artifacts.
+numpy==2.5.3
+pandas==2.2.3
+scipy==1.18.1
+scikit-learn==1.9.0
+joblib==1.6.0
+matplotlib==3.11.1
+openpyxl==3.1.5
+threadpoolctl==3.6.0

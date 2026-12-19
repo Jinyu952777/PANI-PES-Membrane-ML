@@ -1,0 +1,56 @@
+{
+  "status": "FINAL_FROZEN_BEFORE_VALIDATION8_EXPERIMENTAL_PWP_ACCESS",
+  "frozen_at": "2026-10-03T11:01:54-04:00",
+  "units": {
+    "PWP": "LMH/bar",
+    "PANI": "wt%",
+    "PES": "wt%",
+    "Gap": "um"
+  },
+  "historical_prior": "frozen 25-ANN prospective prior",
+  "historical_rows_unchanged": 124,
+  "standardization": {
+    "PANI_star": "(PANI - 0.25) / 1.75",
+    "Gap_star": "(Gap - 50) / 150"
+  },
+  "delta_definition": "log10(PWP_exp) - log10(PWP_ANN)",
+  "local_delta_formula": "1.316143617 + 0.49426222*PANI_star - 1.12976184*Gap_star",
+  "PWP_corrected_formula": "PWP_ANN * 10**local_delta",
+  "frozen_parameters_exact_as_declared": {
+    "intercept": 1.316143617,
+    "PANI_coefficient": 0.49426222,
+    "Gap_coefficient": -1.12976184
+  },
+  "unrounded_OLS_reference_from_development4": {
+    "intercept": 1.316143617040688,
+    "PANI_coefficient": 0.4942622174981856,
+    "Gap_coefficient": -1.1297618443144577
+  },
+  "development_membranes": [
+    "M4",
+    "M5",
+    "M6",
+    "M10"
+  ],
+  "blind_validation_membranes": [
+    "M1",
+    "M2",
+    "M3",
+    "M7",
+    "M8",
+    "M9",
+    "M11",
+    "M12"
+  ],
+  "source_prior_file": "PWP_original_ANN_M1_M12.csv",
+  "source_prior_sha256": "9232fab454a92b4bbc5c314a8fd5eebb52de43de5ea298d7ba718e7d6616b981",
+  "blind_prediction_file": "PWP_LOCAL_CORRECTION_FINAL_FREEZE/PWP_VALIDATION8_BLIND_FREEZE.csv",
+  "blind_prediction_sha256": "0dd14c7f5fe37c4df4bf0b57517ea5e2de52295900d3e5d78b6d9ab8f71206be",
+  "safety": {
+    "validation8_experimental_PWP_read": false,
+    "validation8_metrics_calculated": false,
+    "ANN_retrained_or_modified": false,
+    "historical_124_modified": false,
+    "BO_run": false
+  }
+}
