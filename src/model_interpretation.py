@@ -1,17 +1,100 @@
 #!/usr/bin/env python3
-"""Reproduce the fixed-validation feature-group ablation in SI Figure S3."""
+"""Permutation SHAP and fixed-split feature-group ablation."""
 import argparse
+import json
 from pathlib import Path
 import warnings
 
 import joblib
 import numpy as np
 import pandas as pd
+import shap
 from sklearn.base import clone
+from sklearn.cluster import KMeans
 from sklearn.exceptions import ConvergenceWarning
 from threadpoolctl import threadpool_limits
 
-from train_models import ROOT, FINAL_NAMES, frozen_predictions, load_historical, metrics
+from train_models import ROOT, new_output_dir, FINAL_NAMES, frozen_predictions, load_historical, metrics
+
+SEED = 20260906
+CONDUCTIVITY_SEED = 20260929
+
+
+def assert_same_preprocessing(reference, members, x: pd.DataFrame) -> None:
+    ref_names = reference.get_feature_names_out().tolist()
+    ref_values = reference.transform(x.iloc[:8])
+    for member in (members[1], members[len(members) // 2], members[-1]):
+        prep = member["pipeline"]["prep"]
+        if prep.get_feature_names_out().tolist() != ref_names:
+            raise AssertionError("ANN members do not share encoded feature names")
+        if not np.allclose(prep.transform(x.iloc[:8]), ref_values, atol=1e-12, rtol=1e-12):
+            raise AssertionError("ANN members do not share preprocessing")
+
+MODEL_FILES = {"PWP":"PWP_ANN25_weighted_locked_80_20.joblib",
+               "Rejection":"Rejection_ANN25_weighted_locked.joblib",
+               "Conductivity":"Conductivity_XGBoost_strict44.joblib"}
+
+
+def run_shap(task, out, corrected_inputs=None, model_dir=None):
+    folder = corrected_inputs or ROOT / "data/model_inputs"
+    df = pd.read_csv(folder / f"{task}.csv")
+    cfg = json.loads((ROOT/"data/model_inputs"/f"{task}_features.json").read_text())
+    features = cfg["categorical_features"]+cfg["numeric_features"]
+    x = df[features]
+    model = joblib.load(ROOT / "models/literature" / MODEL_FILES[task] if model_dir is None else model_dir / task / "models" / (FINAL_NAMES[task]+".joblib"))
+    dev = np.flatnonzero(df.Split.eq("Development"))
+    if task=="Conductivity":
+        prep = model["prep"]
+        predict = lambda a: np.asarray(model["model"].predict(a),float)
+    else:
+        prep=model["members"][0]["pipeline"]["prep"]
+        assert_same_preprocessing(prep,model["members"],x)
+        weights=np.array([m["weight"] for m in model["members"]],float)
+        weights /= weights.sum()
+        assert np.isclose(weights.sum(),1)
+        estimators=[m["pipeline"]["model"] for m in model["members"]]
+        predict=lambda a: sum(w*np.asarray(m.predict(a),float) for w,m in zip(weights,estimators))
+    z=np.asarray(prep.transform(x),float)
+    encoded=list(prep.get_feature_names_out())
+    archived = None
+    if corrected_inputs is None:
+        archived = pd.read_csv(ROOT / "results/shap/final_selected_models_SHAP_values.csv")
+        archived = archived[archived.Task.eq(task)]
+        assert len(archived) == len(x) * len(encoded)
+        z0 = archived.pivot(index="Sample_index", columns="Encoded_feature", values="Transformed_feature_value").loc[:, encoded].to_numpy()
+        np.testing.assert_allclose(z, z0, rtol=1e-10, atol=1e-10)
+    # The frozen ANN explanations did not record a permutation seed; preserve the archived values for exact comparison.
+    seed = CONDUCTIVITY_SEED if task == "Conductivity" else SEED
+    km=KMeans(n_clusters=12,random_state=seed,n_init=20).fit(z[dev])
+    chosen=[]
+    for center in km.cluster_centers_:
+        order=np.argsort(np.sum((z[dev]-center)**2,axis=1))
+        chosen.append(next(int(i) for i in order if int(i) not in chosen))
+    background=z[dev][chosen]
+    masker=shap.maskers.Independent(background,max_samples=len(background))
+    explain=shap.Explainer(predict,masker,algorithm="permutation",feature_names=encoded,seed=seed)
+    values=explain(z,max_evals=3*(2*z.shape[1]+1),batch_size=256,silent=True)
+    pred=predict(z)
+    b=np.asarray(values.base_values).reshape(-1)
+    reconstructed=b+np.asarray(values.values).sum(axis=1)
+    np.testing.assert_allclose(reconstructed,pred,rtol=1e-6,atol=1e-5)
+    historic_error = attribution_difference = None
+    if archived is not None:
+        historic_phi = archived.pivot(index="Sample_index", columns="Encoded_feature", values="SHAP_value").loc[:, encoded].to_numpy()
+        historical_base = pred - historic_phi.sum(axis=1)
+        np.testing.assert_allclose(historical_base, historical_base[0], rtol=1e-6, atol=1e-5)
+        historic_error = float(np.max(np.abs(historical_base-historical_base[0])))
+        attribution_difference = float(np.max(np.abs(historic_phi-values.values)))
+    rows=pd.DataFrame({"Task":task,"Sample_index":np.repeat(np.arange(len(z)),len(encoded)),
+                       "Encoded_feature":np.tile(encoded,len(z)),
+                       "Transformed_feature_value":z.ravel(),"SHAP_value":values.values.ravel()})
+    rows.to_csv(out/f"{task}_SHAP_recomputed.csv",index=False)
+    print(json.dumps({"task":task,"rows":len(df),"encoded_features":len(encoded),
+                      "attributions":len(rows),"max_additivity_error":float(np.max(np.abs(pred-reconstructed))),
+                      "max_archived_additivity_error":historic_error,
+                      "max_attribution_difference_vs_archived":attribution_difference},indent=2),flush=True)
+
+
 
 PWP_GROUPS = {
     "Formulation": [
@@ -86,8 +169,11 @@ def fit_subset(template, cats, nums, X, y):
     return model
 
 
-def run(target):
+def run_ablation(target, corrected_inputs=None, model_dir=None):
     data, features, cat, num, _, _, _, path, unit, _, _ = load_historical(target)
+    if corrected_inputs is not None:
+        data = pd.read_csv(corrected_inputs / f"{target}.csv", dtype={"observation_id": str}, float_precision="round_trip")
+        path = model_dir / target / "models" / (FINAL_NAMES[target] + ".joblib")
     groups = GROUPS[target]
     listed = [f for names in groups.values() for f in names]
     assert len(listed) == len(set(listed)) and set(listed) == set(features)
@@ -153,18 +239,35 @@ def replay_archived(target):
     return table, pd.concat(predictions, ignore_index=True)
 
 
+
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "runs/ablation")
-    parser.add_argument("--refit", action="store_true", help="Refit each reduced-feature model using the original configuration")
+    parser.add_argument("method", choices=("shap", "ablation"))
+    parser.add_argument("--target", choices=[*MODEL_FILES, "all"], default="all")
+    parser.add_argument("--refit", action="store_true", help="Fit reduced-feature models instead of evaluating the recorded ablation predictions")
+    parser.add_argument("--corrected-inputs", type=Path)
+    parser.add_argument("--model-dir", type=Path, help="Corrected training output root")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    args.out.mkdir(parents=True, exist_ok=False)
+    if (args.corrected_inputs is None) != (args.model_dir is None):
+        parser.error("Needs both corrected inputs and model directory")
+    if args.corrected_inputs is not None and args.method == "ablation" and not args.refit:
+        parser.error("Corrected ablation requires --refit")
+    args.out = args.out or ROOT / "runs" / args.method
+    args.out = new_output_dir(args.out)
+    targets = list(MODEL_FILES) if args.target == "all" else [args.target]
     with threadpool_limits(limits=1):
-        results = [(run if args.refit else replay_archived)(target) for target in GROUPS]
-    table = pd.concat([row[0] for row in results], ignore_index=True)
-    table.to_csv(args.out / "ablation_metrics.csv", index=False)
-    pd.concat([row[1] for row in results], ignore_index=True).to_csv(args.out / "ablation_predictions.csv", index=False)
-    print(table.to_string(index=False))
+        if args.method == "shap":
+            for target in targets:
+                run_shap(target, args.out, args.corrected_inputs, args.model_dir)
+        else:
+            results = [run_ablation(t, args.corrected_inputs, args.model_dir) if args.refit else replay_archived(t) for t in targets]
+            table = pd.concat([r[0] for r in results], ignore_index=True)
+            table.to_csv(args.out / "ablation_metrics.csv", index=False)
+            pd.concat([r[1] for r in results], ignore_index=True).to_csv(args.out / "ablation_predictions.csv", index=False)
+            print(table.to_string(index=False))
 
 
 if __name__ == "__main__":

@@ -1,69 +1,37 @@
 # Data-Driven Design of Phase-Inversion Conductive Polymer Membranes
 
-Python code accompanying the manuscript. The workflow covers data preparation, model training, prediction, SHAP interpretation, Bayesian design and experimental model calibration.
+Analysis code accompanying the manuscript on literature-trained machine learning and multi-objective design of conductive polymer membranes.
 
-## Models and datasets
+## Code
 
-| Target | Training | Validation | Final model |
-|---|---:|---:|---|
-| Pure-water permeability (PWP) | 99 | 25 | ANN |
-| Solute rejection | 127 | 32 | ANN |
-| Electrical conductivity | 35 | 9 | XGBoost |
+| Script | Analysis |
+|---|---|
+| `src/prepare_data.py` | Curated data, source identities, feature alignment and data corrections |
+| `src/train_models.py` | ANN, SVR, XGBoost and RF training and validation |
+| `src/model_interpretation.py` | Permutation SHAP and feature-group ablation |
+| `src/bayesian_design.py` | DOI-grouped ANN/GP modeling, sequential MC-EHVI and constrained random sampling |
+| `src/experimental_calibration.py` | Four-membrane residual calibration and eight-membrane evaluation |
 
-The training workflow compares ANN, SVR, XGBoost and random forest. The PWP and conductivity models operate on the log10 scale. Rejection is expressed in percent.
+## Environment
 
-The data, input specifications and fitted model files are available upon request, as stated in the manuscript. To run the code, place the supplied `data/`, `models/` and `results/` directories in the repository root, preserving their structure. The accompanying data provenance documents identify the source records and limitations of the curated measurements. Saved models and numerical outputs provide the reference for reproducing the reported results. Fresh stochastic fits can vary with the numerical environment.
-
-## Setup
-
-Python 3.12 was used. On macOS, XGBoost may require the OpenMP runtime.
+Python 3.12 and the versions in `requirements.txt` were used for analysis. XGBoost may require the OpenMP runtime on macOS.
 
 ```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
-export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 ```
 
-## Run the analysis
+## Data and use
 
-Run commands from the repository root. Outputs are written under `runs/`.
-
-**Data preparation**
+The curated data, fitted models, numerical references and source-correction ledger are available upon request. Place the supplied `data/`, `models/` and `results/` directories in the repository root. Each script provides command-line options with `--help`. For example:
 
 ```bash
-python src/replay_raw_features.py
-python src/replay_target_features.py
 python src/prepare_data.py
-```
-
-**Model training and validation**
-
-```bash
 python src/train_models.py PWP --workers 2
-python src/train_models.py Rejection --workers 2
-python src/train_models.py Conductivity --workers 2
-python src/predict_evaluate.py
+python src/model_interpretation.py shap
+python src/model_interpretation.py ablation
+python src/bayesian_design.py
+python src/bayesian_design.py --random
+python src/experimental_calibration.py
 ```
 
-The prediction script evaluates the saved final models using their original validation observations and reports predictive R², RMSE, range-normalized RMSE, slope and MAE. Use the training script with `--prepare` to verify inputs and saved predictions without refitting.
-
-**Model interpretation and Bayesian design**
-
-```bash
-python src/reproduce_shap.py
-python src/reproduce_ablation.py
-python src/reproduce_bo.py
-python src/reproduce_random_benchmark.py
-```
-
-The ablation command evaluates the original validation predictions. Use `--refit` to repeat the feature-removal fits with the original model settings.
-
-**Experimental evaluation**
-
-```bash
-python src/evaluate_calibration_selection.py
-python src/reproduce_calibration.py
-```
-
-The calibration-selection command reproduces the four-membrane candidate comparisons and the measured-property Spearman correlation matrix. The final step reproduces the calibration predictions for all 12 experimental membranes and the performance statistics for the eight evaluation membranes. The four calibration membranes are M03, M07, M08 and M11 in the manuscript numbering.
+Use `--prepare` with `train_models.py` to evaluate the saved manuscript models. New fits and stochastic explanations can vary with the numerical environment. The manuscript analysis and subsequent source corrections are kept separately. The source corrections include explicit crude-oil identification, verified measurement and sample-state corrections, and deduplication of a PWP measurement reported in two publications (PWF-103 and PWF-105). The corrected evaluation preserves the original split assignments for all retained observations. Run `prepare_data.py --corrected` to apply the verified source ledger, and pass the output directory with `--corrected-inputs` to `train_models.py`. The corrected dataset contains 118 PWP, 143 rejection and 44 conductivity observations. Corrected validation R² values are 0.811, 0.900 and 0.914, respectively. In a retrospective sensitivity analysis retaining the original calibration forms and 12 experimental formulations, the eight-membrane rejection R² changed from 0.859 to −0.131. The original prospective selections and experimental observations are preserved; the corrected results require separate interpretation.

@@ -1,18 +1,14 @@
 #!/usr/bin/env python3
 """Replay the manuscript-era searches using the archived feature matrices and original model definitions.
 
-Run with the project model venv. Historical files are read only. --prepare loads and validates the historical inputs without fitting anything.
+The manuscript data splits and estimator configurations are reused. --prepare evaluates the archived fitted models without retraining.
 """
 from __future__ import annotations
 
 import argparse
-import ast
 import hashlib
-import importlib.util
 import json
-import os
 import platform
-import sys
 import warnings
 from pathlib import Path
 
@@ -38,7 +34,6 @@ from xgboost import XGBRegressor
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "runs/training"
-SCRIPTS = ROOT / "src/historical/training"
 EVIDENCE = ROOT / "results/literature"
 HISTORY = ROOT / "models/literature"
 FINAL_NAMES = {'PWP': 'ANN', 'Rejection': 'ANN', 'Conductivity': 'XGBoost'}
@@ -49,30 +44,19 @@ SOURCE_AND_Y = {
 }
 
 
-def import_script(filename, module_name):
-    location = SCRIPTS / filename
-    sys.path.insert(0, str(SCRIPTS))
-    try:
-        spec = importlib.util.spec_from_file_location(module_name, location)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        return module
-    finally:
-        sys.path.pop(0)
-
-
-def source_block(filename, symbol, context, *, function=False):
-    """Read a named function or estimator-grid literal without script CLI side effects."""
-    location = SCRIPTS / filename
-    tree = ast.parse(location.read_text(encoding='utf-8'), filename=str(location))
-    if function:
-        block = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == symbol)
-    else:
-        main = next(n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == 'main')
-        block = next(n for n in main.body if isinstance(n, ast.Assign) and
-                     any(isinstance(t, ast.Name) and t.id == symbol for t in n.targets))
-    exec(compile(ast.Module(body=[block], type_ignores=[]), str(location), 'exec'), context)
-    return context[symbol]
+def new_output_dir(path):
+    """Create a fresh result directory without replacing an earlier run."""
+    path = Path(path)
+    candidate = path
+    sequence = 2
+    while True:
+        try:
+            candidate.mkdir(parents=True, exist_ok=False)
+            print(f"Results: {candidate}", flush=True)
+            return candidate
+        except FileExistsError:
+            candidate = path.with_name(f"{path.name}-{sequence}")
+            sequence += 1
 
 
 def norm_ids(values):
@@ -83,44 +67,165 @@ def hash_file(file):
     return hashlib.sha256(file.read_bytes()).hexdigest()
 
 
+def preprocessor(cat: list[str], num: list[str]) -> ColumnTransformer:
+    return ColumnTransformer([
+        ("cat", Pipeline([
+            ("impute", SimpleImputer(strategy="constant", fill_value="MISSING")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+        ]), cat),
+        ("num", Pipeline([
+            ("impute", SimpleImputer(strategy="median", add_indicator=True)),
+            ("scale", StandardScaler()),
+        ]), num),
+    ], verbose_feature_names_out=False)
+
+def pwp_ann(cat, num, depth, width, seed):
+    return Pipeline([
+        ("prep", preprocessor(cat, num)),
+        ("model", MLPRegressor(
+            hidden_layer_sizes=tuple([width] * depth),
+            activation="relu", solver="lbfgs", alpha=0.1,
+            max_iter=4000, random_state=seed,
+        )),
+    ])
+
+def scaled_ann(cat, num, depth: int, width: int, seed: int, *, conductivity=False) -> Pipeline:
+    return Pipeline([
+        ("prep", conductivity_svr(cat, num)[0].named_steps["prep"] if conductivity else preprocessor(cat, num)),
+        ("model", TransformedTargetRegressor(
+            regressor=MLPRegressor(
+                hidden_layer_sizes=tuple([width] * depth), activation="relu",
+                solver="lbfgs", alpha=0.1, max_iter=4000, random_state=seed,
+            ),
+            transformer=StandardScaler(),
+        )),
+    ])
+
+def conductivity_svr(cat: list[str], num: list[str]):
+    prep = ColumnTransformer([
+        ("cat", Pipeline([
+            ("impute", SimpleImputer(strategy="constant", fill_value="MISSING")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore", sparse_output=False)),
+        ]), cat),
+        ("num", Pipeline([
+            ("impute", SimpleImputer(strategy="median", add_indicator=True)),
+            ("scale", StandardScaler()),
+        ]), num),
+    ], sparse_threshold=0)
+    return Pipeline([("prep", prep), ("model", SVR(kernel="rbf"))]), {
+        "model__C": [0.5, 2.0, 10.0],
+        "model__epsilon": [0.05, 0.15],
+        "model__gamma": ["scale", 0.1],
+    }
+
+def pwp_specs(cat, num, SEED):
+    return {
+        "SVR": (Pipeline([("prep", preprocessor(cat, num)), ("model", SVR())]), {
+            "model__C": [1.0, 10.0, 30.0], "model__epsilon": [0.05, 0.10],
+            "model__gamma": ["scale", 0.03],
+        }),
+        "RandomForest": (Pipeline([
+            ("prep", preprocessor(cat, num)),
+            ("model", RandomForestRegressor(n_estimators=500, random_state=SEED, n_jobs=1)),
+        ]), {
+            "model__max_features": [0.5, 0.8], "model__min_samples_leaf": [1, 2, 3],
+            "model__max_depth": [None, 8],
+        }),
+        "XGBoost": (Pipeline([
+            ("prep", preprocessor(cat, num)),
+            ("model", XGBRegressor(objective="reg:squarederror", random_state=SEED,
+                                    n_jobs=1, verbosity=0)),
+        ]), {
+            "model__n_estimators": [150, 300], "model__max_depth": [2, 3],
+            "model__learning_rate": [0.03, 0.06], "model__min_child_weight": [3],
+            "model__subsample": [0.85], "model__colsample_bytree": [0.85],
+            "model__reg_lambda": [8.0],
+        }),
+    }
+
+def rejection_specs(cat, num, SEED):
+    prep = preprocessor(cat, num)
+    return {
+        "SVR": (
+            Pipeline([("prep", prep), ("model", SVR())]),
+            {
+                "model__C": [1.0, 10.0, 30.0],
+                "model__epsilon": [1.0, 3.0, 5.0],
+                "model__gamma": ["scale", 0.03],
+            },
+        ),
+        "XGBoost": (
+            Pipeline([
+                ("prep", prep),
+                ("model", XGBRegressor(
+                    objective="reg:squarederror", random_state=SEED,
+                    n_jobs=1, verbosity=0,
+                )),
+            ]),
+            {
+                "model__n_estimators": [150, 300],
+                "model__max_depth": [2, 3],
+                "model__learning_rate": [0.03, 0.06],
+                "model__min_child_weight": [3],
+                "model__subsample": [0.85],
+                "model__colsample_bytree": [0.85],
+                "model__reg_lambda": [8.0],
+            },
+        ),
+        "RandomForest": (
+            Pipeline([
+                ("prep", prep),
+                ("model", RandomForestRegressor(
+                    n_estimators=400, random_state=SEED, n_jobs=1,
+                )),
+            ]),
+            {
+                "model__max_features": [0.5, 0.8],
+                "model__min_samples_leaf": [1, 2, 3],
+                "model__max_depth": [None, 8],
+            },
+        ),
+    }
+
+def conductivity_specs(cat, num, SEED):
+    prep = conductivity_svr(cat, num)[0].named_steps["prep"]
+    return {
+        "SVR": conductivity_svr(cat, num),
+        "Random forest": (Pipeline([("prep", prep), ("model", RandomForestRegressor(
+            n_estimators=500, random_state=SEED, n_jobs=1))]),
+            {"model__max_depth": [2, 4, None], "model__min_samples_leaf": [1, 2, 3],
+             "model__max_features": [0.6, 1.0]}),
+        "XGBoost": (Pipeline([("prep", prep), ("model", XGBRegressor(
+            objective="reg:squarederror", random_state=SEED, n_jobs=1,
+            subsample=.85, colsample_bytree=.85, reg_lambda=5.0))]),
+            {"model__n_estimators": [100, 250, 500], "model__max_depth": [1, 2, 3],
+             "model__learning_rate": [.03, .1]}),
+    }
+
 def spec_for(target):
     seed = SOURCE_AND_Y[target][-1]
     config = json.loads((ROOT / "data/model_inputs" / f"{target}_features.json").read_text())
-    cat = config["categorical_features"]
-    num = config["numeric_features"]
-    namespace = globals().copy() | {'SEED': seed}
-    if target == 'PWP':
-        archived = import_script('run_pwf_ann25_fixed_test_trial.py', 'pwp_archived')
-        split = EVIDENCE / 'locked_split_assignments.csv'
-        specs = source_block('run_pwf_ann25_fixed_test_trial.py', 'baseline_specs',
-                             namespace | {'cat': cat, 'num': num, 'preprocessor': archived.preprocessor})
-        fit_ann = lambda d, w, seed: archived.ann_pipeline(cat, num, d, w, seed)
-        frozen = HISTORY / 'PWP_ANN25_weighted_locked_80_20.joblib'
-        scorer = 'neg_root_mean_squared_error'
-    elif target == 'Rejection':
-        loading = import_script('run_aqueous_rejection_four_models.py', 'rejection_inputs')
-        split = EVIDENCE / 'Rejection_locked_split_assignments.csv'
-        assert cat == loading.CATEGORICAL and num == loading.NUMERIC
-        specs = {k: v for k, v in loading.model_specs().items() if k != 'NeuralNetwork'}
-        source_prep = source_block('run_aqueous_rejection_four_models.py', 'preprocessor',
-                                   namespace | {'CATEGORICAL': cat, 'NUMERIC': num}, function=True)
-        source = type('OriginalRejection', (), {'preprocessor': staticmethod(source_prep)})
-        fit_ann = source_block('run_rejection_ann25_fixed_test.py', 'ann_pipeline',
-                               namespace | {'source': source}, function=True)
-        frozen = HISTORY / 'Rejection_ANN25_weighted_locked.joblib'
-        scorer = 'neg_mean_absolute_error'
+    cat, num = config["categorical_features"], config["numeric_features"]
+    if target == "PWP":
+        split = EVIDENCE / "locked_split_assignments.csv"
+        specs = pwp_specs(cat, num, seed)
+        fit_ann = lambda d, w, s: pwp_ann(cat, num, d, w, s)
+        frozen = HISTORY / "PWP_ANN25_weighted_locked_80_20.joblib"
+        scorer = "neg_root_mean_squared_error"
+    elif target == "Rejection":
+        split = EVIDENCE / "Rejection_locked_split_assignments.csv"
+        specs = rejection_specs(cat, num, 20260828)
+        fit_ann = lambda d, w, s: scaled_ann(cat, num, d, w, s)
+        frozen = HISTORY / "Rejection_ANN25_weighted_locked.joblib"
+        scorer = "neg_mean_absolute_error"
     else:
-        unif = source_block('build_conductivity_unified_svr_2026_09_29.py', 'svr_spec', namespace, function=True)
-        split = EVIDENCE / 'Conductivity_locked_split_assignments.csv'
-        namespace = namespace | {'u': type('OriginalConductivity', (), {'svr_spec': staticmethod(unif)}),
-                                 'cat': cat, 'num': num, 'prep': unif(cat, num)[0].named_steps['prep']}
-        refit_file = 'refit_clean44_conductivity_four_models_2026_09_29.py'
-        specs = source_block(refit_file, 'specs', namespace)
-        original_ann = source_block(refit_file, 'ann_pipe', namespace, function=True)
-        fit_ann = lambda d, w, seed: original_ann(cat, num, d, w, seed)
-        frozen = HISTORY / 'Conductivity_XGBoost_strict44.joblib'
-        scorer = 'neg_root_mean_squared_error'
-    specs['RandomForest'] = specs.pop('Random forest') if 'Random forest' in specs else specs['RandomForest']
+        split = EVIDENCE / "Conductivity_locked_split_assignments.csv"
+        specs = conductivity_specs(cat, num, seed)
+        fit_ann = lambda d, w, s: scaled_ann(cat, num, d, w, s, conductivity=True)
+        frozen = HISTORY / "Conductivity_XGBoost_strict44.joblib"
+        scorer = "neg_root_mean_squared_error"
+    if "Random forest" in specs:
+        specs["RandomForest"] = specs.pop("Random forest")
     return cat, num, split, specs, fit_ann, frozen, scorer
 
 
@@ -286,16 +391,30 @@ def train_other(target, algorithm, pipe, grid, scoring, X, y, cv_dev, test, cv, 
     return search, oof, prediction
 
 
+def compare_corrected_validation(archived, corrected):
+    """Evaluate both prediction sets on the same retained validation observations and corrected targets."""
+    left = archived.loc[archived.role.eq("Fixed_Test"), ["observation_id", "algorithm", "predicted"]]
+    right = corrected.loc[corrected.role.eq("Fixed_Test"), ["observation_id", "algorithm", "observed", "predicted"]]
+    paired = right.merge(left, on=["observation_id", "algorithm"], validate="one_to_one", suffixes=("_refit", "_manuscript"))
+    assert len(paired) == len(right)
+    rows = []
+    for name, group in paired.groupby("algorithm"):
+        for version in ("manuscript", "refit"):
+            rows.append({"algorithm": name, "prediction_version": version,
+                         **metrics(group.observed, group["predicted_" + version])})
+    return pd.DataFrame(rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', choices=tuple(SOURCE_AND_Y))
     parser.add_argument('--workers', type=int, default=3)
     parser.add_argument('--prepare', action='store_true')
+    parser.add_argument('--corrected-inputs', type=Path, help='Directory of source-corrected model CSVs')
     parser.add_argument('--out', type=Path, default=OUT, help='Output root for new replay results')
     args = parser.parse_args()
     target = args.target
-    out = args.out / target
-    out.mkdir(parents=True, exist_ok=False)
+    out = new_output_dir(args.out / target)
     model_path = out / 'models'
     model_path.mkdir(exist_ok=True)
     before, features, cat, num, split, model_specs, ann_builder, frozen_model, unit, scoring, seed = load_historical(target)
@@ -305,8 +424,17 @@ def main():
     baseline.to_csv(out / 'frozen_predictions_verified.csv', index=False)
     print(f'{target}: archived final fixed predictions max absolute error {err:.3g}; raw/encoded {len(features)}/{len(original_encoded)}', flush=True)
     if args.prepare:
+        pd.DataFrame([{"algorithm": name, "role": role, **metrics(group.observed, group.predicted)}
+                      for (name, role), group in baseline.groupby(["algorithm", "role"])]).to_csv(out / "metrics.csv", index=False)
         return
-    revised = before
+    revised = before if args.corrected_inputs is None else pd.read_csv(
+        args.corrected_inputs / f"{target}.csv", dtype={"observation_id": str}, float_precision="round_trip")
+    if args.corrected_inputs is not None:
+        original = before.set_index("observation_id").loc[revised.observation_id]
+        assert original.Split.tolist() == revised.Split.tolist()
+        np.testing.assert_array_equal(original.Development_Fold.fillna(-1), revised.Development_Fold.fillna(-1))
+        assert revised.observation_id.is_unique
+        revised.to_csv(out / "corrected_model_inputs.csv", index=False)
     index = {key: i for i, key in enumerate(revised.observation_id)}
     dev_sorted = np.flatnonzero(revised.Split.eq('Development').to_numpy())
     test_sorted = np.flatnonzero(revised.Split.eq('Fixed_Test').to_numpy())
@@ -357,15 +485,17 @@ def main():
     pd.DataFrame({'feature': sorted(set(before_names) | set(after_names))}).assign(
         original=lambda a: a.feature.isin(before_names), refit=lambda a: a.feature.isin(after_names)
     ).to_csv(out / 'encoded_feature_comparison.csv', index=False)
-    predictions = pd.concat(outputs, ignore_index=True).assign(comparison="Original_data_retrained_same_environment")
+    predictions = pd.concat(outputs, ignore_index=True).assign(comparison="Corrected_data_refit" if args.corrected_inputs else "Original_data_refit")
     results = pd.DataFrame([
         {"target": target, "algorithm": algorithm, "role": role,
-         "comparison": "Original_data_retrained_same_environment", "Target_scale": unit,
+         "comparison": "Corrected_data_refit" if args.corrected_inputs else "Original_data_refit", "Target_scale": unit,
          **metrics(group.observed, group.predicted)}
         for (algorithm, role), group in predictions.groupby(["algorithm","role"], sort=True)
     ])
     results.to_csv(out / 'metrics.csv', index=False)
     predictions.to_csv(out / 'predictions.csv', index=False)
+    if args.corrected_inputs is not None:
+        compare_corrected_validation(baseline, predictions).to_csv(out / 'common_validation_metrics.csv', index=False)
     pd.DataFrame(params).to_csv(out / 'selected_grid_parameters.csv', index=False)
     pd.concat(grid_tables).to_csv(out / 'full_grid_search_results.csv', index=False)
     facts = {
@@ -373,15 +503,15 @@ def main():
         'frozen_fixed': int(before.Split.eq('Fixed_Test').sum()),
         'refit_development': len(cv_dev), 'refit_fixed': len(test_indices),
         'raw_features': len(features), 'frozen_encoded_features': len(before_names),
-        'refit_encoded_features': len(after_names), 'original_split_file': str(split),
-        'original_split_sha256': hash_file(split), 'original_frozen_model_file': str(frozen_model),
+        'refit_encoded_features': len(after_names), 'original_split_file': str(split.relative_to(ROOT)),
+        'original_split_sha256': hash_file(split), 'original_frozen_model_file': str(frozen_model.relative_to(ROOT)),
         'original_frozen_model_sha256': hash_file(frozen_model),
         'original_frozen_inference_max_absolute_difference': err,
         'refit_folds': {str(f): int(len(va)) for f, _, va in folds},
         'ANN_original_final_seeds': [seed, seed + 1, seed + 2],
         'categorical_features': cat, 'numeric_features': num, 'historical_target_scale': unit,
         'python': platform.python_version(), 'sklearn': sklearn.__version__, 'pandas': pd.__version__,
-        'xgboost': xgboost.__version__, 'numpy': np.__version__, 'training_completed': True, 'baseline_retrain': True,
+        'xgboost': xgboost.__version__, 'numpy': np.__version__, 'training_completed': True, 'baseline_retrain': args.corrected_inputs is None,
     }
     (out / 'replay_summary.json').write_text(json.dumps(facts, indent=2) + '\n', encoding='utf-8')
     print(results.loc[results.role.eq('Fixed_Test')].to_string(index=False), flush=True)
