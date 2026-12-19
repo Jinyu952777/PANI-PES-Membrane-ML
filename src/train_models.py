@@ -321,7 +321,7 @@ def audit_frozen_inference(target, mat, features, archived, frozen):
     err = float(np.max(np.abs(predicted - saved.predicted)))
     assert err < 1e-8, (target, err)
     prep = (obj if target == 'Conductivity' else obj['members'][0]['pipeline']).named_steps['prep']
-    return err, list(prep.get_feature_names_out())
+    return err, list(prep.get_feature_names_out()), np.asarray(predicted, dtype=float)
 
 
 def fit_architecture(target, build, depth, width, seed, X, y, cv_dev, fixed_dev, test, folds):
@@ -409,7 +409,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('target', choices=tuple(SOURCE_AND_Y))
     parser.add_argument('--workers', type=int, default=3)
-    parser.add_argument('--prepare', action='store_true')
+    parser.add_argument('--evaluate', '--prepare', dest='prepare', action='store_true', help='Evaluate the frozen manuscript model and recorded validation predictions')
     parser.add_argument('--corrected-inputs', type=Path, help='Directory of source-corrected model CSVs')
     parser.add_argument('--out', type=Path, default=OUT, help='Output root for new replay results')
     args = parser.parse_args()
@@ -419,7 +419,14 @@ def main():
     model_path.mkdir(exist_ok=True)
     before, features, cat, num, split, model_specs, ann_builder, frozen_model, unit, scoring, seed = load_historical(target)
     baseline = frozen_predictions(target, before)
-    err, original_encoded = audit_frozen_inference(target, before, features, baseline, frozen_model)
+    err, original_encoded, predicted = audit_frozen_inference(target, before, features, baseline, frozen_model)
+    # Use the direct model predictions for the selected validation model. Other
+    # candidate and cross-validation predictions come from the recorded runs.
+    selected = baseline.algorithm.eq(FINAL_NAMES[target]) & baseline.role.eq("Fixed_Test")
+    baseline = baseline.copy()
+    baseline.loc[selected, "predicted"] = predicted
+    baseline["prediction_source"] = "archived"
+    baseline.loc[selected, "prediction_source"] = "saved_model_inference"
     before.to_csv(out / 'frozen_model_inputs.csv', index=False)
     baseline.to_csv(out / 'frozen_predictions_verified.csv', index=False)
     print(f'{target}: archived final fixed predictions max absolute error {err:.3g}; raw/encoded {len(features)}/{len(original_encoded)}', flush=True)

@@ -35,7 +35,7 @@ MODEL_FILES = {"PWP":"PWP_ANN25_weighted_locked_80_20.joblib",
                "Conductivity":"Conductivity_XGBoost_strict44.joblib"}
 
 
-def run_shap(task, out, corrected_inputs=None, model_dir=None):
+def run_shap(task, out, corrected_inputs=None, model_dir=None, recompute=False):
     folder = corrected_inputs or ROOT / "data/model_inputs"
     df = pd.read_csv(folder / f"{task}.csv")
     cfg = json.loads((ROOT/"data/model_inputs"/f"{task}_features.json").read_text())
@@ -63,7 +63,25 @@ def run_shap(task, out, corrected_inputs=None, model_dir=None):
         assert len(archived) == len(x) * len(encoded)
         z0 = archived.pivot(index="Sample_index", columns="Encoded_feature", values="Transformed_feature_value").loc[:, encoded].to_numpy()
         np.testing.assert_allclose(z, z0, rtol=1e-10, atol=1e-10)
-    # The frozen ANN explanations did not record a permutation seed; preserve the archived values for exact comparison.
+    # Check the saved explanations against the actual fitted model before
+    # reproducing manuscript feature rankings and point values.
+    pred = predict(z)
+    historic_error = attribution_difference = None
+    if archived is not None:
+        historic_phi = archived.pivot(index="Sample_index", columns="Encoded_feature", values="SHAP_value").loc[:, encoded].to_numpy()
+        historical_base = pred - historic_phi.sum(axis=1)
+        np.testing.assert_allclose(historical_base, historical_base[0], rtol=1e-6, atol=1e-5)
+        historic_error = float(np.max(np.abs(historical_base-historical_base[0])))
+        if not recompute:
+            archived.to_csv(out / f"{task}_SHAP_manuscript.csv", index=False)
+            importance = np.abs(historic_phi).mean(axis=0)
+            pd.DataFrame({"Encoded_feature": encoded, "Mean_abs_SHAP": importance}).sort_values(
+                "Mean_abs_SHAP", ascending=False).to_csv(out / f"{task}_feature_importance.csv", index=False)
+            print(json.dumps({"task": task, "source": "verified archived permutation SHAP", "rows": len(df),
+                              "encoded_features": len(encoded), "attributions": len(archived),
+                              "max_additivity_error": historic_error}, indent=2), flush=True)
+            return
+    # Fresh permutation estimates may vary with the random state and runtime.
     seed = CONDUCTIVITY_SEED if task == "Conductivity" else SEED
     km=KMeans(n_clusters=12,random_state=seed,n_init=20).fit(z[dev])
     chosen=[]
@@ -78,12 +96,7 @@ def run_shap(task, out, corrected_inputs=None, model_dir=None):
     b=np.asarray(values.base_values).reshape(-1)
     reconstructed=b+np.asarray(values.values).sum(axis=1)
     np.testing.assert_allclose(reconstructed,pred,rtol=1e-6,atol=1e-5)
-    historic_error = attribution_difference = None
     if archived is not None:
-        historic_phi = archived.pivot(index="Sample_index", columns="Encoded_feature", values="SHAP_value").loc[:, encoded].to_numpy()
-        historical_base = pred - historic_phi.sum(axis=1)
-        np.testing.assert_allclose(historical_base, historical_base[0], rtol=1e-6, atol=1e-5)
-        historic_error = float(np.max(np.abs(historical_base-historical_base[0])))
         attribution_difference = float(np.max(np.abs(historic_phi-values.values)))
     rows=pd.DataFrame({"Task":task,"Sample_index":np.repeat(np.arange(len(z)),len(encoded)),
                        "Encoded_feature":np.tile(encoded,len(z)),
@@ -247,6 +260,7 @@ def main():
     parser.add_argument("method", choices=("shap", "ablation"))
     parser.add_argument("--target", choices=[*MODEL_FILES, "all"], default="all")
     parser.add_argument("--refit", action="store_true", help="Fit reduced-feature models instead of evaluating the recorded ablation predictions")
+    parser.add_argument("--recompute", action="store_true", help="Repeat permutation SHAP rather than validate the manuscript attributions")
     parser.add_argument("--corrected-inputs", type=Path)
     parser.add_argument("--model-dir", type=Path, help="Corrected training output root")
     parser.add_argument("--out", type=Path)
@@ -261,7 +275,7 @@ def main():
     with threadpool_limits(limits=1):
         if args.method == "shap":
             for target in targets:
-                run_shap(target, args.out, args.corrected_inputs, args.model_dir)
+                run_shap(target, args.out, args.corrected_inputs, args.model_dir, recompute=args.recompute)
         else:
             results = [run_ablation(t, args.corrected_inputs, args.model_dir) if args.refit else replay_archived(t) for t in targets]
             table = pd.concat([r[0] for r in results], ignore_index=True)

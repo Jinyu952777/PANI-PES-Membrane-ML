@@ -161,12 +161,12 @@ def main():
         assert len(frame)==n and frame.Split.value_counts().to_dict()=={"Development":nd,"Fixed_Test":nt}
         assert len(features)==nfeat
         evidence=frozen_predictions(target,frozen)
-        error,encoded=audit_frozen_inference(target,frozen,features,evidence,frozen_model)
+        error,encoded,_=audit_frozen_inference(target,frozen,features,evidence,frozen_model)
         assert len(encoded)==nenc
         # Apply source corrections to the original serialized model inputs to retain numerical precision.
         matrices[target] = frozen.copy()
         if not a.corrected:
-            frame.to_csv(a.out/f"{target}.csv",index=False)
+            frozen.to_csv(a.out/f"{target}.csv",index=False)
         membership[target]=set(keys(frame,"id_DOI","id_sample"))
         statistics.append({"target":target,"n":n,"development":nd,"fixed_test":nt,"raw_features":nfeat,"encoded_features":nenc,"max_frozen_prediction_error":error})
     mkeys=set(keys(master,"DOI","Sample"))
